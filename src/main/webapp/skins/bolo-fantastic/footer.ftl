@@ -1,7 +1,7 @@
 <#--
 
     Bolo - A stable and beautiful blogging system based in Solo.
-    Copyright (c) 2020, https://github.com/adlered
+    Copyright (c) 2020-present, https://github.com/bolo-blog
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Affero General Public License as published by
@@ -27,22 +27,30 @@
                     <br>
                     &nbsp;&nbsp;&nbsp;Theme <a href="https://github.com/csfwff/bolo-fantastic">Fantastic</a> by
                     <a href="https://github.com/csfwff" target="_blank">唐墨夏</a>
-                    <br/>
-
+                    <br />
                 </p>
             </div>
             <div class="level-end">
                 <div class="field has-addons is-flex-center-mobile has-mt-5-mobile is-flex-wrap is-flex-middle">
-                    <#if interactive == "on"><a href="${servePath}/search"> 搜索</a>&nbsp;•&nbsp;</#if>
-                    <a href="${servePath}/tags.html"> ${allTagsLabel}</a>&nbsp;•&nbsp;
-                    <a href="${servePath}/archives.html"> ${archiveLabel}</a>&nbsp;•&nbsp;
+                    <#if interactive=="on"><a href="${servePath}/search"> 搜索</a>&nbsp;•&nbsp;</#if>
+                    <a href="${servePath}/tags.html">
+                        ${allTagsLabel}
+                    </a>&nbsp;•&nbsp;
+                    <a href="${servePath}/archives.html">
+                        ${archiveLabel}
+                    </a>&nbsp;•&nbsp;
                     <a href="${servePath}/links.html">
                         ${linkLabel}
+                    </a>&nbsp;•&nbsp;
+                    <a href="${servePath}/follows.html">
+                        ${followLabel}
                     </a>
-
                 </div>
                 <div class="field has-addons is-flex-center-mobile has-mt-5-mobile is-flex-wrap is-flex-middle">
-                    <div>${footerContent} <br></div>
+                    <div>
+                        ${footerContent}
+                        <br>
+                    </div>
                 </div>
             </div>
         </div>
@@ -53,5 +61,4 @@
 <script src="${staticServePath}/js/common${miniPostfix}.js?${staticResourceVersion}"></script>
 <script src="${staticServePath}/skins/${skinDirName}/js/common${miniPostfix}.js?${staticResourceVersion}"></script>
 <#include "../../common-template/label.ftl">
-
-${plugins}
+    ${plugins}

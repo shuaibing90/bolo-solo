@@ -1,6 +1,6 @@
 /*
  * Bolo - A stable and beautiful blogging system based in Solo.
- * Copyright (c) 2020, https://github.com/adlered
+ * Copyright (c) 2020-present, https://github.com/bolo-blog
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -132,7 +132,7 @@ admin.articleList = {
             ? Label.cancelPutTopLabel
             : Label.putTopLabel
 
-          if (Label.b3logEnabled === "true") {
+          if (Label.b3logEnabled === "true" || Label.fishpiEnabled === "true") {
             articleData[i].expendRow = '<a href=\'javascript:void(0)\' onclick="admin.article.get(\'' +
                 articles[i].oId + '\', true)">' + Label.updateLabel + '</a>  \
                                 <a href=\'javascript:void(0)\' onclick="admin.article.del(\'' +

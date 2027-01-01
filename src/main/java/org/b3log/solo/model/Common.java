@@ -1,6 +1,6 @@
 /*
  * Bolo - A stable and beautiful blogging system based in Solo.
- * Copyright (c) 2020, https://github.com/adlered
+ * Copyright (c) 2020-present, https://github.com/bolo-blog
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -361,6 +361,11 @@ public final class Common {
      * Key of B3log functions status.
      */
     public static final String B3LOG_ENABLED = "b3logEnabled";
+
+    /**
+     * Key of FishPi functions status.
+     */
+    public static final String FISHPI_ENABLED = "fishpiEnabled";
 
     /**
      * Private constructor.

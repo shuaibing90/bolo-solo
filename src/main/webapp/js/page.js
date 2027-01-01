@@ -1,6 +1,6 @@
 /*
  * Bolo - A stable and beautiful blogging system based in Solo.
- * Copyright (c) 2020, https://github.com/adlered
+ * Copyright (c) 2020-present, https://github.com/bolo-blog
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -122,7 +122,7 @@ $.extend(Page.prototype, {
                                     button: "好",
                                 });
                             } else {
-                                $.cookie('my_email', email, {expires: 7, path: '/'});
+                                $.cookie('my_email', email, { expires: 7, path: '/' });
                                 that.submitComment();
                             }
                         }
@@ -140,7 +140,7 @@ $.extend(Page.prototype, {
         if (!$('#soloEditorComment').hasClass('vditor')) {
             var that = this;
             Util.addScript(
-                'https://cdn.jsdelivr.net/npm/vditor@3.8.5/dist/index.min.js',
+                'https://file.fishpi.cn/vditor/3.8.13/dist/index.min.js',
                 'vditorScript');
             var toolbar = [
                 'emoji',
@@ -227,9 +227,9 @@ $.extend(Page.prototype, {
         if ($editor.css('bottom') === '-300px' || commentId) {
             $('#soloEditorError').text('');
             if ($(window).width() < 768) {
-                $editor.css({'top': '0', 'bottom': 'auto', 'opacity': 1})
+                $editor.css({ 'top': '0', 'bottom': 'auto', 'opacity': 1 })
             } else {
-                $editor.css({'bottom': '0', top: 'auto', 'opacity': 1})
+                $editor.css({ 'bottom': '0', top: 'auto', 'opacity': 1 })
             }
 
             this.currentCommentId = commentId;
@@ -238,7 +238,7 @@ $.extend(Page.prototype, {
                 vditor.focus()
             }
         } else {
-            $editor.css({'bottom': '-300px', top: 'auto', 'opacity': 0})
+            $editor.css({ 'bottom': '-300px', top: 'auto', 'opacity': 0 })
         }
     },
     /*
@@ -262,7 +262,7 @@ $.extend(Page.prototype, {
                 for (var i = 0; i < randomArticles.length; i++) {
                     var article = randomArticles[i];
                     var title = article.articleTitle;
-                    var randomArticleLiHtml = '<li>' + '<a rel=\'nofollow\' title=\'' +
+                    var randomArticleLiHtml = '<li>' + '<a style="color: #000000; font-weight: bold;" rel=\'nofollow\' title=\'' +
                         title + '\' href=\'' + Label.servePath +
                         article.articlePermalink + '\'>' + title + '</a></li>';
                     listHtml += randomArticleLiHtml
@@ -296,7 +296,7 @@ $.extend(Page.prototype, {
                     var article = articles[i];
                     var title = article.articleTitle;
                     var articleLiHtml = '<li>'
-                        + '<a rel=\'nofollow\' title=\'' + title + '\' href=\'' +
+                        + '<a style="color: #000000; font-weight: bold;" rel=\'nofollow\' title=\'' + title + '\' href=\'' +
                         Label.servePath + article.articlePermalink + '\'>'
                         + title + '</a></li>';
                     listHtml += articleLiHtml

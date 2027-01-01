@@ -1,7 +1,7 @@
 <#--
 
     Bolo - A stable and beautiful blogging system based in Solo.
-    Copyright (c) 2020, https://github.com/adlered
+    Copyright (c) 2020-present, https://github.com/bolo-blog
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Affero General Public License as published by
@@ -23,7 +23,7 @@
     <head>
         <@head title="${adminConsoleLabel} - ${blogTitle}">
             <link type="text/css" rel="stylesheet" href="${staticServePath}/scss/admin.css?${staticResourceVersion}" />
-            <link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@2.9.3/dist/Chart.min.css" />
+            <link type="text/css" rel="stylesheet" href="${staticServePath}/js/lib/Chart.min.css" />
             <meta name="robots" content="fn__none" />
             <link href="https://ftp.stackoverflow.wiki/bolo/start/css/font-awesome.min.css" rel="stylesheet">
         </@head>
@@ -126,6 +126,11 @@
                                 </div>
                             </li>
                             <li>
+                                <div id="tabs_follow-list">
+                                    <a href="#tools/follow-list">${followManagementLabel}</a>
+                                </div>
+                            </li>
+                            <li>
                                 <div id="tabs_user-list">
                                     <a href="#tools/user-list">${userManageLabel}</a>
                                 </div>
@@ -172,6 +177,7 @@
                 <div id="tabsPanel_article-list" class="fn__none"></div>
                 <div id="tabsPanel_draft-list" class="fn__none"></div>
                 <div id="tabsPanel_link-list" class="fn__none"></div>
+                <div id="tabsPanel_follow-list" class="fn__none"></div>
                 <div id="tabsPanel_preference" class="fn__none"></div>
                 <div id="tabsPanel_theme-list" class="fn__none"></div>
                 <div id="tabsPanel_category-list" class="fn__none"></div>
@@ -191,9 +197,11 @@
             <script type="text/javascript">
                 var data1 = {
                     labels: [
-                        <#list latestArchives?reverse as archiveDate>
-                            "${archiveDate.archiveDateYear}/${archiveDate.archiveDateMonth}",
-                        </#list>
+                        <#if latestArchives?exists && (latestArchives?size > 0)>
+                            <#list latestArchives?reverse as archiveDate>
+                                "${archiveDate.archiveDateYear}/${archiveDate.archiveDateMonth}",
+                            </#list>
+                        </#if>
                     ],
                     datasets: [{
                         label: '文章数量',
@@ -203,9 +211,11 @@
                         pointBackgroundColor: "#36A2EB",
                         pointBorderColor: "#fff",
                         data: [
-                            <#list latestArchives?reverse as archiveDate>
-                                ${archiveDate.archiveDatePublishedArticleCount},
-                            </#list>
+                            <#if latestArchives?exists && (latestArchives?size > 0)>
+                                <#list latestArchives?reverse as archiveDate>
+                                    ${archiveDate.archiveDatePublishedArticleCount},
+                                </#list>
+                            </#if>
                         ],
                     }]
                 };
@@ -214,9 +224,11 @@
                     datasets: [
                         {
                             data: [
-                                <#list tagsTop5 as tag>
-                                    ${tag.tagPublishedRefCount},
-                                </#list>
+                                <#if tagsTop5?exists && (tagsTop5?size > 0)>
+                                    <#list tagsTop5 as tag>
+                                        ${tag.tagPublishedRefCount},
+                                    </#list>
+                                </#if>
                             ],
                             backgroundColor: [
                                 'rgb(254,67,101)',
@@ -229,9 +241,11 @@
                     ],
 
                     labels: [
-                        <#list tagsTop5 as tag>
-                            "${tag.tagTitle}",
-                        </#list>
+                        <#if tagsTop5?exists && (tagsTop5?size > 0)>
+                            <#list tagsTop5 as tag>
+                                "${tag.tagTitle}",
+                            </#list>
+                        </#if>
                     ]
                 };
             </script>
@@ -240,7 +254,7 @@
             </div>
         </div>
         <script src="${staticServePath}/js/lib/compress/admin-lib.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/vditor@3.8.5/dist/index.min.js"></script>
+        <script src="https://file.fishpi.cn/vditor/3.8.13/dist/index.min.js"></script>
         <script src="${staticServePath}/js/common.js"></script>
         <#if "" == miniPostfix>
         <script src="${staticServePath}/js/admin/admin.js"></script>
@@ -253,6 +267,7 @@
         <script src="${staticServePath}/js/admin/pageList.js"></script>
         <script src="${staticServePath}/js/admin/others.js"></script>
         <script src="${staticServePath}/js/admin/linkList.js"></script>
+        <script src="${staticServePath}/js/admin/followList.js"></script>
         <script src="${staticServePath}/js/admin/preference.js"></script>
         <script src="${staticServePath}/js/admin/pluginList.js"></script>
         <script src="${staticServePath}/js/admin/userList.js"></script>
@@ -267,7 +282,7 @@
         <#else>
         <script src="${staticServePath}/js/admin/admin.min.js?${staticResourceVersion}"></script>
         </#if>
-        <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.3/dist/Chart.min.js"></script>
+        <script src="${staticServePath}/js/lib/Chart.min.js"></script>
         <script type="text/javascript" src="${staticServePath}/js/bolo/sweetalert.min.js"></script>
         <script>
             function noBtnSwal(msg, timer) {

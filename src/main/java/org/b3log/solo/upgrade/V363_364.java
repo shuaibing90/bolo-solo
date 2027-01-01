@@ -1,6 +1,6 @@
 /*
  * Bolo - A stable and beautiful blogging system based in Solo.
- * Copyright (c) 2020, https://github.com/adlered
+ * Copyright (c) 2020-present, https://github.com/bolo-blog
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -17,21 +17,14 @@
  */
 package org.b3log.solo.upgrade;
 
-import org.apache.commons.lang.StringUtils;
 import org.b3log.latke.Keys;
 import org.b3log.latke.ioc.BeanManager;
 import org.b3log.latke.logging.Level;
 import org.b3log.latke.logging.Logger;
-import org.b3log.latke.repository.Query;
 import org.b3log.latke.repository.Transaction;
-import org.b3log.solo.model.Article;
 import org.b3log.solo.model.Option;
-import org.b3log.solo.repository.ArticleRepository;
 import org.b3log.solo.repository.OptionRepository;
-import org.b3log.solo.util.Images;
 import org.json.JSONObject;
-
-import java.util.List;
 
 /**
  * Upgrade script from v3.6.3 to v3.6.4.

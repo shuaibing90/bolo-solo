@@ -1,7 +1,7 @@
 <#--
 
     Bolo - A stable and beautiful blogging system based in Solo.
-    Copyright (c) 2020, https://github.com/adlered
+    Copyright (c) 2020-present, https://github.com/bolo-blog
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Affero General Public License as published by
@@ -90,14 +90,14 @@
                 ${allowCommentLabel}
             </label>
             &nbsp;
-            <#if b3logEnabled>
+            <#if b3logEnabled || fishpiEnabled>
             <span id="postToCommunityPanel">
             <#else>
             <span id="postToCommunityPanel" style="display: none">
             </#if>
                 <label class="checkbox">
                     <input id="postToCommunity" type="checkbox" />
-                    <a href="https://doc.stackoverflow.wiki/web/#/7?page_id=46" target="_blank">${syncToCommunityLabel}</a>
+                    <a href="https://doc.stackoverflow.wiki/web/#/7?page_id=179" target="_blank">${syncToCommunityLabel}</a>
                 </label>
             </span>
         </div>

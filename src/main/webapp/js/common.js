@@ -1,6 +1,6 @@
 /*
  * Bolo - A stable and beautiful blogging system based in Solo.
- * Copyright (c) 2020, https://github.com/adlered
+ * Copyright (c) 2020-present, https://github.com/bolo-blog
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -167,7 +167,7 @@ var Util = {
   parseMarkdown: function () {
     if (typeof Vditor !== 'function') {
       Util.addScript(
-          'https://cdn.jsdelivr.net/npm/vditor@3.8.5/dist/method.min.js',
+          'https://file.fishpi.cn/vditor/3.8.13/dist/method.min.js',
           'vditorPreviewScript')
     }
 

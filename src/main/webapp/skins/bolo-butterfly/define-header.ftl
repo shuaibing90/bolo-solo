@@ -1,7 +1,7 @@
 <#--
 
     Bolo - A stable and beautiful blogging system based in Solo.
-    Copyright (c) 2020, https://github.com/adlered
+    Copyright (c) 2020-present, https://github.com/bolo-blog
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Affero General Public License as published by
@@ -22,9 +22,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Titillium+Web&amp;display=swap">
 <link media="all" href="${staticServePath}/skins/${skinDirName}/css/main.css?${staticResourceVersion}"
       rel="stylesheet"/>
-<script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js" async></script>
-<script src="https://cdn.jsdelivr.net/npm/typed.js"></script>
+<script src="${staticServePath}/js/lib/instantpage.js" type="module" defer></script>
+<script src="${staticServePath}/js/lib/lazyload.iife.min.js" async></script>
+<script src="${staticServePath}/js/lib/typed.js"></script>
 <script src="${staticServePath}/skins/${skinDirName}/js/GlobalConfig.js"></script>
 <script src="${staticServePath}/skins/${skinDirName}/js/utils.js"></script>
 <script src="${staticServePath}/skins/${skinDirName}/js/activate-power-mode.js"></script>
@@ -69,6 +69,12 @@
                         <a class="site-page" href="${servePath}/links.html">
                             <i class="fa-fw fas fa-link"></i>
                             <span> 友情链接</span>
+                        </a>
+                    </div>
+                    <div class="menus_item">
+                        <a class="site-page" href="${servePath}/follows.html">
+                            <i class="fa-fw fas fa-user-friends"></i>
+                            <span> 我的关注</span>
                         </a>
                     </div>
                     <div class="menus_item">

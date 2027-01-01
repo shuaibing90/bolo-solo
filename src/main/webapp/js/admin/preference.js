@@ -1,6 +1,6 @@
 /*
  * Bolo - A stable and beautiful blogging system based in Solo.
- * Copyright (c) 2020, https://github.com/adlered
+ * Copyright (c) 2020-present, https://github.com/bolo-blog
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -50,11 +50,11 @@ admin.preference = {
           url: Label.servePath + '/plugins/kanbanniang/assets/list',
           type: 'GET',
           async: false,
-          success: function(res) {
+          success: function (res) {
             var kanbanniangList = res.msg.split(';');
             for (var i = 0; i < kanbanniangList.length; i++) {
               $('#kanbanniangSelector').append(
-                  '<option value="' + kanbanniangList[i] + '">' + kanbanniangList[i] + '</option>'
+                '<option value="' + kanbanniangList[i] + '">' + kanbanniangList[i] + '</option>'
               );
             }
           }
@@ -84,7 +84,7 @@ admin.preference = {
           $("#interactiveSwitch").val(preference.interactive)
         }
 
-        if(preference.adminActiveSentToMailbox === "" || preference.adminActiveSentToMailbox === undefined) {
+        if (preference.adminActiveSentToMailbox === "" || preference.adminActiveSentToMailbox === undefined) {
           $("#adminActiveSentToMailbox").val("on")
         } else {
           $("#adminActiveSentToMailbox").val(preference.adminActiveSentToMailbox)
@@ -99,6 +99,7 @@ admin.preference = {
         $('#tcS').val(sltd)
         $('#hacpaiUser').val(preference.hacpaiUser)
         $('#b3logKey').val(preference.b3logKey)
+        $('#fishpiKey').val(preference.fishKey)
         $('#mailBox').val(preference.mailBox)
         $('#mailUsername').val(preference.mailUsername)
         $('#mailPassword').val(preference.mailPassword)
@@ -131,6 +132,7 @@ admin.preference = {
         $('#myGitHubID').val(preference.myGitHubID)
 
         'true' === preference.enableAutoFlushGitHub ? $('#enableAutoFlushGitHub').attr('checked', 'checked') : $('#enableAutoFlushGitHub').removeAttr('checked')
+        'true' === preference.enableAutoFlushGitHubProfile ? $('#enableAutoFlushGitHubProfile').attr('checked', 'checked') : $('#enableAutoFlushGitHubProfile').removeAttr('checked')
         'true' === preference.showCodeBlockLn ? $('#showCodeBlockLn').attr('checked', 'checked') : $('#showCodeBlockLn').removeAttr('checked')
         'true' === preference.enableArticleUpdateHint ? $('#enableArticleUpdateHint').attr('checked', 'checked') : $('#enableArticleUpdateHint').removeAttr('checked')
         'true' === preference.allowVisitDraftViaPermalink ? $('#allowVisitDraftViaPermalink').attr('checked', 'checked') : $('allowVisitDraftViaPermalink').removeAttr('checked')
@@ -140,7 +142,7 @@ admin.preference = {
         'true' === preference.welfareLuteService ? $('#welfareLuteService').attr('checked', 'checked') : $('#welfareLuteService').removeAttr('checked')
         'true' === preference.helpImprovePlan ? $('#helpImprovePlan').attr('checked', 'checked') : $('#helpImprovePlan').removeAttr('checked')
 
-        $("input:radio[value='" + preference.editorMode + "']").attr('checked','true');
+        $("input:radio[value='" + preference.editorMode + "']").attr('checked', 'true');
         admin.preference.editorMode = preference.editorMode
 
         admin.preference.locale = preference.localeString
@@ -155,6 +157,8 @@ admin.preference = {
         $('#hljsTheme').val(preference.hljsTheme)
         $('#feedOutputMode').val(preference.feedOutputMode)
         $('#feedOutputCnt').val(preference.feedOutputCnt)
+        $('#imageUploadCompress').val(preference.imageUploadCompress)
+        $('#thumbCompress').val(preference.thumbCompress)
         $('#faviconURL').val(preference.faviconURL)
 
         $('#loadMsg').text('')
@@ -220,8 +224,8 @@ admin.preference = {
       $('#relevantArticlesDisplayCount').focus()
       return false
     } else if (
-        (!/^\d+$/.test($('#wafCurrentLimitTimes').val())) || $('#wafCurrentLimitTimes').val() < 2 || $('#wafCurrentLimitTimes').val() > 2147483647 ||
-        (!/^\d+$/.test($('#wafCurrentLimitSecond').val())) || $('#wafCurrentLimitSecond').val() < 2 || $('#wafCurrentLimitSecond').val() > 2147483647
+      (!/^\d+$/.test($('#wafCurrentLimitTimes').val())) || $('#wafCurrentLimitTimes').val() < 2 || $('#wafCurrentLimitTimes').val() > 2147483647 ||
+      (!/^\d+$/.test($('#wafCurrentLimitSecond').val())) || $('#wafCurrentLimitSecond').val() < 2 || $('#wafCurrentLimitSecond').val() > 2147483647
     ) {
       $('#tipMsg').text('访问频率次数与时间必须在 2-2147483647 之间!')
       return false
@@ -262,6 +266,7 @@ admin.preference = {
       'preference': {
         'helpImprovePlan': $("#helpImprovePlan").prop('checked'),
         'enableAutoFlushGitHub': $("#enableAutoFlushGitHub").prop('checked'),
+        'enableAutoFlushGitHubProfile': $("#enableAutoFlushGitHubProfile").prop('checked'),
         'welfareLuteService': $("#welfareLuteService").prop('checked'),
         'sendKey': $("#sendKey").val(),
         'myGitHubID': $("#myGitHubID").val(),
@@ -276,6 +281,7 @@ admin.preference = {
         'tuChuangConfig': $('#sourceTC').text(),
         'hacpaiUser': $('#hacpaiUser').val(),
         'b3logKey': $('#b3logKey').val(),
+        'fishKey': $('#fishpiKey').val(),
         'mailBox': $('#mailBox').val(),
         'mailUsername': $('#mailUsername').val(),
         'mailPassword': $('#mailPassword').val(),
@@ -303,8 +309,11 @@ admin.preference = {
         'hljsTheme': $('#hljsTheme').val(),
         'feedOutputMode': $('#feedOutputMode').val(),
         'feedOutputCnt': $('#feedOutputCnt').val(),
+        'imageUploadCompress': $('#imageUploadCompress').val(),
+        'thumbCompress': $('#thumbCompress').val(),
         'faviconURL': $('#faviconURL').val(),
         'syncGitHub': $('#syncGitHub').prop('checked'),
+        'syncGitHubProfile': $('#syncGitHubProfile').prop('checked'),
         'showCodeBlockLn': $('#showCodeBlockLn').prop('checked'),
         'pullGitHub': $('#pullGitHub').prop('checked'),
         'commentable': $('#commentable').prop('checked'),
@@ -338,7 +347,7 @@ admin.preference = {
 }
 
 /*
- * 注册到 admin 进行管理 
+ * 注册到 admin 进行管理
  */
 admin.register['preference'] = {
   'obj': admin.preference,

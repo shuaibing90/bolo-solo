@@ -1,6 +1,6 @@
 /*
  * Bolo - A stable and beautiful blogging system based in Solo.
- * Copyright (c) 2020, https://github.com/adlered
+ * Copyright (c) 2020-present, https://github.com/bolo-blog
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,6 +31,14 @@ public class PluginUtil {
     public static boolean b3logPluginEnabled() {
         try {
             return pluginRepository.get("B3log支持插件_0.0.1").optString("status").equals("ENABLED");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public static boolean fishpiPluginEnabled() {
+        try {
+            return pluginRepository.get("摸鱼派支持插件_0.0.1").optString("status").equals("ENABLED");
         } catch (Exception e) {
             return false;
         }
